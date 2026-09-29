@@ -42,4 +42,28 @@
 		DELETE FROM member WHERE memId=#{id}
 	</delete>
 	
+	<!-- ArrayList<OrderInfoDTO> orderInfo(String memId); -->
+	<select id="orderInfo" parameterType="string" resultType="com.spring_boot.projectEx.dto.OrderInfoDTO">
+		SELECT o.ordNo, o.memId, m.memName, o.ordReceiver, o.ordRcvZipcode, o.ordRcvAddress1,
+           				o.ordRcvAddress2, o.ordRcvPhone, o.ordRcvMsg, o.ordPay
+    	FROM order_info o, member m
+    	WHERE o.memId = m.memId
+      		AND o.memId = #{memId}
+    	ORDER BY o.ordNo DESC
+	</select>
+	
+	<select id="orderInfoOne" parameterType="string" resultType="com.spring_boot.projectEx.dto.OrderInfoDTO">
+		SELECT ordNo, memId, ordReceiver, ordRcvZipcode, ordRcvAddress1, ordRcvAddress2, ordRcvPhone, ordRcvMsg, ordPay
+		FROM order_info
+		WHERE ordNo=#{ordNo}
+	</select>
+	
+	<!-- ArrayList<OrderProductDTO> orderProductList(String ordNo); -->
+	<select id="orderProductList" parameterType="string" resultType="com.spring_boot.projectEx.dto.OrderProductDTO">
+		SELECT o.ordNo, o.prdNo, o.ordQty, p.prdName, p.prdPrice, p.prdImg
+		FROM order_product o, product p
+		WHERE o.prdNo = p.prdNo
+			AND o.ordNo = #{ordNo}
+	</select>
+	
 </mapper>

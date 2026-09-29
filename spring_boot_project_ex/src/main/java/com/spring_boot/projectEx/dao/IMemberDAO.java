@@ -1,8 +1,11 @@
 package com.spring_boot.projectEx.dao;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 
 import com.spring_boot.projectEx.dto.MemberDTO;
+import com.spring_boot.projectEx.dto.OrderInfoDTO;
+import com.spring_boot.projectEx.dto.OrderProductDTO;
 
 public interface IMemberDAO {
 	
@@ -19,5 +22,11 @@ public interface IMemberDAO {
 	public void updateMember(MemberDTO dto);
 
 	public void deleteMember(String id);
+
+	ArrayList<OrderInfoDTO> orderInfo(String memId);
+	
+	OrderInfoDTO orderInfoOne(String memId);
+	
+	ArrayList<OrderProductDTO> orderProductList(String ordNo);
 
 }

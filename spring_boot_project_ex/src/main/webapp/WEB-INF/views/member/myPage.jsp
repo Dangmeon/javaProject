@@ -17,9 +17,13 @@
 		<section>
 		<!-- content -->
 		 <h1 id="title">마이페이지</h1>
+		 	<a href="<c:url value='/member/memberInfo'/>">본인정보 확인</a>
+		 	
 			<a href="<c:url value='/member/updateForm'/>">회원정보 수정</a>
 
 			<a href="<c:url value='/member/deleteForm'/>">회원탈퇴</a>
+			
+			<a href="<c:url value='/member/orderList'/>">주문내역 확인</a>
 		</section>
 		
 		<c:import url="/WEB-INF/views/layout/bottom.jsp"/>

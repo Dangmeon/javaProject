@@ -1,5 +1,6 @@
 package com.spring_boot.projectEx.controller;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -7,11 +8,14 @@ import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 
 import com.spring_boot.projectEx.dto.MemberDTO;
+import com.spring_boot.projectEx.dto.OrderInfoDTO;
+import com.spring_boot.projectEx.dto.OrderProductDTO;
 import com.spring_boot.projectEx.service.IMemberService;
 
 import jakarta.servlet.http.HttpSession;
@@ -161,4 +165,46 @@ public class MemberController {
 		
 		return "fail";
 	}
+	
+	// 회원 정보
+	@GetMapping("/member/memberInfo")
+	public String memberInfo(HttpSession session, Model model) {
+		
+		String memId = (String) session.getAttribute("sid");
+		
+		MemberDTO dto = memService.memberInfo(memId);
+		
+		model.addAttribute("dto", dto);
+		
+		return "member/memberInfo";
+	}
+	
+	@GetMapping("/member/orderList")
+	public String orderList(HttpSession session, Model model) {
+		
+		String memId = (String) session.getAttribute("sid");
+		
+		ArrayList<OrderInfoDTO> ordList = memService.orderInfo(memId);
+		
+		model.addAttribute("ordList", ordList);
+		
+		return "member/orderList";
+	}
+	
+	@GetMapping("/member/orderDetail/{ordNo}")
+	public String orderDetail(@PathVariable String ordNo, Model model) {
+		
+		OrderInfoDTO ordDto = memService.orderInfoOne(ordNo);
+		
+		ArrayList<OrderProductDTO> prdDto = memService.orderProductList(ordNo);
+		
+		System.out.println("ordNo = " + ordNo);
+		System.out.println("productList = " + prdDto);
+		
+		model.addAttribute("order", ordDto);
+		model.addAttribute("productList", prdDto);
+		
+		return "member/orderDetail";
+	}
+	
 }

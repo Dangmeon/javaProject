@@ -1,5 +1,6 @@
 package com.spring_boot.projectEx.service;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -9,6 +10,8 @@ import org.springframework.stereotype.Service;
 
 import com.spring_boot.projectEx.dao.IMemberDAO;
 import com.spring_boot.projectEx.dto.MemberDTO;
+import com.spring_boot.projectEx.dto.OrderInfoDTO;
+import com.spring_boot.projectEx.dto.OrderProductDTO;
 
 @Service
 @Qualifier("MemberService")
@@ -77,6 +80,21 @@ public class MemberService implements IMemberService{
 			return true;
 		}
 		return false;
+	}
+
+	@Override
+	public ArrayList<OrderInfoDTO> orderInfo(String memId) {
+		return dao.orderInfo(memId);
+	}
+	
+	@Override
+	public OrderInfoDTO orderInfoOne(String memId) {
+		return dao.orderInfoOne(memId);
+	}
+
+	@Override
+	public ArrayList<OrderProductDTO> orderProductList(String ordNo) {
+		return dao.orderProductList(ordNo);
 	}
 	
 	
