@@ -1,0 +1,163 @@
+.order-complete{
+    width: 100%;
+    min-height: 650px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #fff;
+}
+
+.complete-inner{
+    width: 100%;
+    max-width: 620px;
+
+    margin: 80px auto;
+
+    padding: 65px 60px;
+
+    box-sizing: border-box;
+
+    text-align: center;
+
+    border-top: 2px solid #352a23;
+    border-bottom: 1px solid #ded6cf;
+}
+
+.complete-icon{
+    width: 58px;
+    height: 58px;
+
+    margin: 0 auto 25px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid #6b4f3a;
+    border-radius: 50%;
+
+    font-size: 25px;
+
+    color: #6b4f3a;
+}
+
+.complete-inner h1{
+    margin: 0;
+
+    font-size: 27px;
+    font-weight: 600;
+
+    color: #352a23;
+}
+
+.complete-message{
+    margin: 18px 0 35px;
+
+    line-height: 1.8;
+
+    font-size: 14px;
+
+    color: #817871;
+}
+
+.order-number{
+    padding: 20px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: 20px;
+
+    background-color: #faf8f5;
+
+    border-top: 1px solid #e5ddd6;
+    border-bottom: 1px solid #e5ddd6;
+}
+
+.order-number span{
+    font-size: 13px;
+
+    color: #817871;
+}
+
+.order-number strong{
+    font-size: 15px;
+    font-weight: 600;
+
+    color: #352a23;
+}
+
+.complete-guide{
+    margin-top: 25px;
+}
+
+.complete-guide p{
+    margin: 0;
+
+    font-size: 13px;
+
+    color: #928981;
+}
+
+.complete-buttons{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    gap: 10px;
+
+    margin-top: 35px;
+}
+
+.complete-buttons a{
+    height: 52px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    box-sizing: border-box;
+
+    text-decoration: none;
+
+    font-size: 14px;
+}
+
+.shopping-btn{
+    border: 1px solid #352a23;
+
+    background-color: white;
+
+    color: #352a23;
+}
+
+.order-list-btn{
+    border: 1px solid #352a23;
+
+    background-color: #352a23;
+
+    color: white;
+}
+
+.shopping-btn:hover{
+    background-color: #f7f3ee;
+}
+
+.order-list-btn:hover{
+    background-color: #6b4f3a;
+}
+
+@media(max-width: 650px){
+
+    .complete-inner{
+        margin: 50px 25px;
+
+        padding: 50px 25px;
+    }
+
+    .complete-buttons{
+        grid-template-columns: 1fr;
+    }
+}
