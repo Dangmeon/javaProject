@@ -11,9 +11,9 @@
         </span>
 
         <nav class="nav">
-            <a href="/product/productList">SHOP</a>
-            <a href="#">MOOD</a>
-            <a href="#">CART</a>
+            <a href="/product/list">SHOP</a>
+            <a href="/product/mood">MOOD</a>
+            <a href="/product/cart/list">CART</a>
         </nav>
 
 		<div class="header-menu">

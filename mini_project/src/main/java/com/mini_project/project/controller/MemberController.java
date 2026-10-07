@@ -1,6 +1,8 @@
 package com.mini_project.project.controller;
 
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -60,5 +62,68 @@ public class MemberController {
 		
 		return "redirect:/";
 	}
+	
+	@GetMapping("/myPage")
+	public String myPage(HttpSession session, Model model) {
+		
+		String memId = (String) session.getAttribute("sid");
+		
+		if(memId == null) {
+			return "redirect:/member/loginForm";
+		}
+		
+		MemberRequest member = memberService.getMemberInfo(memId);
+		
+		model.addAttribute("member", member);
+		
+		return "member/myPage";
+	}
+	
+	@GetMapping("/updateForm")
+	public String updateForm(HttpSession session, Model model) {
+
+	    String memId = (String) session.getAttribute("sid");
+
+	    if(memId == null) {
+	        return "redirect:/member/loginForm";
+	    }
+
+	    MemberRequest member = memberService.getMemberInfo(memId);
+
+	    model.addAttribute("member", member);
+
+	    return "member/updateForm";
+	}
+	
+	@ResponseBody
+	@PostMapping("/update")
+	public boolean updateMember(HttpSession session, MemberRequest request) {
+		
+		String memId = (String) session.getAttribute("sid");
+		
+		request.setMemId(memId);
+		
+		return memberService.updateMember(request);
+	}
+	
+	@ResponseBody
+	@DeleteMapping("/delete")
+	public boolean deleteMember(String memPwd, HttpSession session) {
+		
+		String memId = (String) session.getAttribute("sid");
+		
+		if (memId == null) {
+			return false;
+		}
+		
+		boolean result = memberService.deleteMember(memId, memPwd);
+		
+		if(result) {
+			session.invalidate();
+		}
+
+		return result;
+	}
+	
 	
 }

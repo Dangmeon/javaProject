@@ -32,7 +32,7 @@
             <!-- 2 x 2 -->
             <div class="category-card">
 
-                <a href="#" class="category-item">
+                <a href="/product/mood?type=REST" class="category-item">
                     <img
                         src="<c:url value='/prd_images/rest.jpg'/>"
                         alt="REST"
@@ -47,7 +47,7 @@
                     </div>
                 </a>
 
-                <a href="#" class="category-item">
+                <a href="/product/mood?type=FOCUS" class="category-item">
                     <img
                         src="<c:url value='/prd_images/focus1.jpg'/>"
                         alt="FOCUS"
@@ -62,7 +62,7 @@
                     </div>
                 </a>
 
-                <a href="#" class="category-item">
+                <a href="/product/mood?type=COZY" class="category-item">
                     <img
                         src="<c:url value='/prd_images/cozy.jpg'/>"
                         alt="COZY"
@@ -77,7 +77,7 @@
                     </div>
                 </a>
 
-                <a href="#" class="category-item">
+                <a href="/product/mood?type=REFRESH" class="category-item">
                     <img
                         src="<c:url value='/prd_images/refresh.jpg'/>"
                         alt="REFRESH"

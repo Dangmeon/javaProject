@@ -43,5 +43,9 @@ public class ProductService {
 		
 		return dto;
 	}
+	
+	public List<Product> getProductByMood(String mood){
+		return productRepository.findByPrdMood(mood);
+	}
 
 }

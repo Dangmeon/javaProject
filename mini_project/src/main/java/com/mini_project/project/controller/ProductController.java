@@ -5,6 +5,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import com.mini_project.project.dto.ProductDTO;
 import com.mini_project.project.service.ProductService;
@@ -35,5 +36,19 @@ public class ProductController {
 		model.addAttribute("dto", dto);
 		
 		return "product/productDetail";
+	}
+	
+	@GetMapping("/mood")
+	public String productMoodList(@RequestParam(required = false) String type, Model model) {
+		
+	    if(type == null || type.isEmpty()) {
+	        type = "REST";
+	    }
+
+	    model.addAttribute("prdList",productService.getProductByMood(type));
+		
+		model.addAttribute("selectedMood", type);
+		
+		return "product/moodList";
 	}
 }
