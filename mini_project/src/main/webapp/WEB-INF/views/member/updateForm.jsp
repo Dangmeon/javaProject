@@ -6,7 +6,6 @@
 <!DOCTYPE html>
 <html>
 <head>
-
 <meta charset="UTF-8">
 <title>회원정보 수정</title>
 
@@ -49,7 +48,9 @@
 					<div class="form-row">
 						<div class="form-label required">비밀번호</div>
 						<div class="form-input-block">
-							<input type="password" name="memPwd" id="pwd" placeholder="비밀번호를 입력해주세요."> 
+							<input type="password" id="pwd" name="memPwd" placeholder="새 비밀번호"> 
+							<input type="password" id="pwdCheck" placeholder="비밀번호 확인">
+							<span class="pwd-tip"></span>
 						</div>
 					</div>
 
@@ -93,7 +94,7 @@
 			</form>
 			<br>
 			<div class="down-text">
-				<a href="<c:url value='/member/myPage'/>" class="login-redirect"> 마이페이지로 돌아가기 </a>
+				<a href="<c:url value='/member/myPage'/>" class="login-redirect">마이페이지로 돌아가기</a>
 			</div>
 		</div>
 	</section>

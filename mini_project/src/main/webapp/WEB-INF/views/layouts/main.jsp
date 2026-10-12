@@ -12,15 +12,12 @@
 				<p class="main-title">가장 사랑받는 향</p>
 			</div>
 
-			<a href="<c:url value='/product/list'/>" class="all-list"> 전체보기 →
-			</a>
+			<a href="<c:url value='/product/list'/>" class="all-list">전체보기 →</a>
 		</div>
 
 		<div class="main-card">
 			<c:forEach var="prd" items="${prdList}" begin="0" end="4">
-				<a href="<c:url value='/product/detail/${prd.prdNo}'/>"
-					class="card-item">
-
+				<a href="<c:url value='/product/detail/${prd.prdNo}'/>" class="card-item">
 					<div class="prd-box">
 						<img src="<c:url value='/prd_images/${prd.prdImg}'/>"
 							alt="${prd.prdName}" class="main-image">

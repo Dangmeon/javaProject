@@ -21,8 +21,10 @@
 }
 
 .all-list{
-    font-size: 13px;
+    font-size: 16px;
     padding-bottom: 8px;
+    text-decoration: none;
+    color: black;
 }
 
 .main-title{
@@ -49,7 +51,7 @@
 }
 
 .card-item{
-    background-color: #ffffff;
+    background-color: white;
     height: 380px;
     border : 1px solid #e8ded3;
     text-decoration: none;
@@ -101,7 +103,7 @@
 }
 
 
-.card-item:hover {
+/* .card-item:hover {
     transform: translateY(-4px);
     box-shadow: 0 8px 20px rgba(53, 42, 35, 0.08);
-}
+} */

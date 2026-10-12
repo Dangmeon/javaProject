@@ -1,5 +1,7 @@
 $(document).ready(function(){
 	
+	window.idChecked = false;
+	
 	$('.id-check').on('click', function(){
 		const memId = $('#id').val();
 		const tipId = $('#id').closest('.form-input-block').find('.input-tip'); // 아이디 영역 안의 .input-tip만 골라서 가져오기
@@ -33,6 +35,6 @@ $(document).ready(function(){
 	});
 	
 	$('#id').on('input', function(){
-	    idChecked = false;
+	     window.idChecked = false;
 	});
 });

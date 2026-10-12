@@ -6,7 +6,7 @@
 <html>
 <head>
 <meta charset="UTF-8">
-<title>Insert title here</title>
+<title>회원가입</title>
 
 <link rel="stylesheet" href="<c:url value='/css/common.css'/>">
 <link rel="stylesheet" href="<c:url value='/css/Header.css'/>">
@@ -33,17 +33,14 @@
 			<form action="<c:url value='/member/join'/>" method="post"
 				class="join-form">
 				<div class="group-form">
-					<label> <input type="radio" name="memType" value="personal"
-						checked> 개인회원
-					</label>
+					<label> <input type="radio" name="memType" value="personal" checked>개인회원</label>
 					<hr>
 
 					<div class="form-row">
 						<div class="form-label required">아이디</div>
 						<div class="form-input-block">
 							<div class="id-row">
-								<input type="text" name="memId" id="id"
-									placeholder="아이디를 입력해주세요.">
+								<input type="text" name="memId" id="id" placeholder="아이디를 입력해주세요.">
 								<button type="button" class="id-check">중복 확인</button>
 							</div>
 							<span class="input-tip"> 영문소문자 또는 숫자 4~16자로 입력해 주세요.</span>
@@ -60,10 +57,8 @@
 
 					<div class="form-row">
 						<div class="form-label required">비밀번호 확인</div>
-
 						<div class="form-input-block">
-							<input type="password" id="pwdCheck"
-								placeholder="비밀번호를 다시 입력해주세요.">
+							<input type="password" id="pwdCheck" placeholder="비밀번호를 다시 입력해주세요.">
 							<span class="input-tip"></span>
 						</div>
 					</div>
@@ -71,8 +66,7 @@
 					<div class="form-row">
 						<div class="form-label required">이메일</div>
 						<div class="form-input-block">
-							<input type="text" name="memEmail" id="email"
-								placeholder="이메일을 입력해주세요.">
+							<input type="text" name="memEmail" id="email" placeholder="이메일을 입력해주세요.">
 							<span class="input-tip"></span>
 						</div>
 					</div>
@@ -91,8 +85,7 @@
 						<div class="form-label required">주소</div>
 						<div class="form-input-block zipcode-group">
 							<div class="zipcode-row">
-								<input type="text" name="memZipcode" id="memZipcode" readonly
-									placeholder="우편번호">
+								<input type="text" name="memZipcode" id="memZipcode" readonly placeholder="우편번호">
 								<button type="button" class="zipcode-btn">주소검색</button>
 							</div>
 							<input type="text" name="memAddress1" id="memAddress1" placeholder="기본주소"> 
@@ -112,6 +105,13 @@
 			</div>
 		</div>
 	</section>
+	
+	<div class="modal">
+		<div class="modal-content">
+			<p class="modal-message"></p>
+			<button type="button" class="modal-confirm-btn">확인</button>
+		</div>
+	</div>
 
 </body>
 </html>

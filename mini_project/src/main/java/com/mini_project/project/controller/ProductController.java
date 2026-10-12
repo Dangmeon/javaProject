@@ -1,5 +1,7 @@
 package com.mini_project.project.controller;
 
+import java.util.List;
+
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -33,6 +35,10 @@ public class ProductController {
 		
 		ProductDTO dto = productService.getDetailProduct(prdNo);
 		
+		if(dto == null) {
+		    return "redirect:/product/list";
+		}
+		
 		model.addAttribute("dto", dto);
 		
 		return "product/productDetail";
@@ -41,7 +47,7 @@ public class ProductController {
 	@GetMapping("/mood")
 	public String productMoodList(@RequestParam(required = false) String type, Model model) {
 		
-	    if(type == null || type.isEmpty()) {
+	    if(type == null || type.trim().isEmpty()) {
 	        type = "REST";
 	    }
 
@@ -51,4 +57,20 @@ public class ProductController {
 		
 		return "product/moodList";
 	}
+	
+	@GetMapping("/search")
+	public String productSearch(@RequestParam String keyword, Model model) {
+		
+		if(keyword == null || keyword.trim().isEmpty()) {
+		    return "redirect:/product/list";
+		}
+		
+		List<ProductDTO> prdList = productService.searchProduct(keyword);
+		
+		model.addAttribute("prdList", prdList);
+		model.addAttribute("keyword", keyword);
+		
+		return "product/productList";
+	}
+
 }

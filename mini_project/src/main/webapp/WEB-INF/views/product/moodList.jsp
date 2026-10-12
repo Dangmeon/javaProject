@@ -6,7 +6,8 @@
 <html>
 <head>
 <meta charset="UTF-8">
-<title>Insert title here</title>
+<title>mood 관련 상품</title>
+
 <link rel="stylesheet" href="<c:url value='/css/common.css'/>">
 <link rel="stylesheet" href="<c:url value='/css/Header.css'/>">
 <link rel="stylesheet" href="<c:url value='/css/mood.css'/>">
@@ -21,14 +22,13 @@
 			<div>
 				<div class="mood-category">
 					<a href="<c:url value='/product/mood?type=REST'/>"
-						class="${selectedMood == 'REST' ? 'active' : ''}"> REST </a> 
+						class="${selectedMood == 'REST' ? 'active' : ''}">REST</a> 
 					<a href="<c:url value='/product/mood?type=FOCUS'/>"
-						class="${selectedMood == 'FOCUS' ? 'active' : ''}"> FOCUS </a> 
+						class="${selectedMood == 'FOCUS' ? 'active' : ''}">FOCUS</a> 
 					<a href="<c:url value='/product/mood?type=COZY'/>"
-						class="${selectedMood == 'COZY' ? 'active' : ''}"> COZY </a> 
+						class="${selectedMood == 'COZY' ? 'active' : ''}">COZY</a> 
 					<a href="<c:url value='/product/mood?type=REFRESH'/>"
-						class="${selectedMood == 'REFRESH' ? 'active' : ''}"> REFRESH
-					</a>
+						class="${selectedMood == 'REFRESH' ? 'active' : ''}">REFRESH</a>
 
 				</div>
 			</div>

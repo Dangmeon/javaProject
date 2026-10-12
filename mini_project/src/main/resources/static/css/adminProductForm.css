@@ -1,0 +1,210 @@
+.admin-product-form {
+	width: 100%;
+	min-height: 750px;
+	background-color: white;
+}
+
+.admin-product-form-inner {
+	max-width: 1400px;
+	margin: 0 auto;
+	padding: 60px 50px 100px;
+	display: grid;
+	grid-template-columns: 220px 1fr;
+	gap: 50px;
+	box-sizing: border-box;
+}
+.admin-menu {
+	background-color: #352a23;
+	padding: 35px 25px;
+	min-height: 520px;
+	box-sizing: border-box;
+}
+
+.admin-menu h2 {
+	margin: 0 0 35px;
+	color: white;
+	font-size: 22px;
+	letter-spacing: 2px;
+}
+
+.admin-menu a {
+	display: block;
+	padding: 14px 0;
+	color: #e9e0da;
+	text-decoration: none;
+	font-size: 14px;
+	border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.admin-menu a:hover {
+	color: white;
+}
+
+.admin-form-content {
+	min-width: 0;
+}
+
+.admin-form-title {
+	margin-bottom: 35px;
+}
+
+.admin-form-title h1 {
+	margin: 0;
+	font-size: 30px;
+	color: #352a23;
+}
+
+.admin-form-title p {
+	margin-top: 8px;
+	font-size: 13px;
+	color: #8c837c;
+}
+
+.product-form {
+	background-color: white;
+	border-top: 2px solid #352a23;
+	padding: 30px 35px;
+	box-sizing: border-box;
+}
+
+.form-row {
+	display: grid;
+	grid-template-columns: 150px 1fr;
+	align-items: center;
+	min-height: 68px;
+	border-bottom: 1px solid #eee7e1;
+}
+
+.form-row label {
+	font-size: 13px;
+	font-weight: 500;
+	color: #514740;
+}
+
+.form-row input, .form-row select, .form-row textarea {
+	width: 100%;
+	border: 1px solid #ddd5ce;
+	padding: 11px 12px;
+	box-sizing: border-box;
+	font-size: 13px;
+	outline: none;
+	background-color: white;
+}
+
+.form-row input:focus, .form-row select:focus, .form-row textarea:focus
+	{
+	border-color: #6b4f3a;
+}
+
+.prd-no-area {
+	width: 100%;
+}
+
+.prd-no-wrap {
+	width: 100%;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.prd-no-wrap input {
+	flex: 1;
+	width: auto;
+}
+
+.prd-no-check {
+	width: 95px;
+	height: 41px;
+	flex-shrink: 0;
+	border: 1px solid #352a23;
+	background-color: white;
+	color: #352a23;
+	font-size: 12px;
+	cursor: pointer;
+	box-sizing: border-box;
+	white-space: nowrap;
+}
+
+.prd-no-check:hover {
+	background-color: #352a23;
+	color: white;
+}
+
+.prd-no-tip {
+	display: block;
+	min-height: 16px;
+	margin-top: 6px;
+	font-size: 12px;
+}
+
+.mood-guide {
+	font-size: 14px;
+	font-weight: 400;
+	color: #8c837c;
+}
+
+.description-row {
+	align-items: start;
+	padding: 20px 0;
+}
+
+.description-row label {
+	padding-top: 12px;
+}
+
+.description-row textarea {
+	min-height: 130px;
+	resize: vertical;
+}
+
+.form-buttons {
+	display: flex;
+	justify-content: flex-end;
+	gap: 10px;
+	margin-top: 30px;
+}
+
+.form-buttons a, .form-buttons button {
+	width: 120px;
+	height: 44px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	font-size: 13px;
+	cursor: pointer;
+}
+
+.form-buttons a {
+	border: 1px solid #352a23;
+	background-color: white;
+	color: #352a23;
+	text-decoration: none;
+}
+
+.form-buttons a:hover {
+	background-color: #f7f3ef;
+}
+
+.form-buttons button {
+	border: 1px solid #352a23;
+	background-color: #352a23;
+	color: white;
+}
+
+.form-buttons button:hover {
+	background-color: #6b4f3a;
+	border-color: #6b4f3a;
+}
+
+@media ( max-width : 1100px) {
+	.admin-product-form-inner {
+		grid-template-columns: 180px 1fr;
+		gap: 30px;
+		padding-left: 30px;
+		padding-right: 30px;
+	}
+	.form-row {
+		grid-template-columns: 120px 1fr;
+	}
+}

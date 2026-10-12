@@ -34,7 +34,6 @@
 				<c:if test="${empty cartList}">
 					<div class="empty-cart">
 						<p>장바구니에 담긴 상품이 없습니다.</p>
-
 						<a href="<c:url value='/product/list'/>">쇼핑하러 가기</a>
 					</div>
 				</c:if>
@@ -56,21 +55,18 @@
 							<div class="cart-item" data-cart-no="${cart.cartNo}"
 								data-price="${cart.prdPrice}">
 								<div class="cart-check">
-									<input type="checkbox" class="item-check" name="cartNo"
-										value="${cart.cartNo}" checked>
+									<input type="checkbox" class="item-check" name="cartNo" value="${cart.cartNo}" checked>
 								</div>
 
 								<div class="cart-product">
 									<div class="cart-img">
 										<a href="<c:url value='/product/detail/${cart.prdNo}'/>">
-											<img src="<c:url value='/prd_images/${cart.prdImg}'/>"
-											alt="${cart.prdName}">
+											<img src="<c:url value='/prd_images/${cart.prdImg}'/>" alt="${cart.prdName}">
 										</a>
 									</div>
 
 									<div class="cart-info">
-										<a href="<c:url value='/product/detail/${cart.prdNo}'/>"
-											class="cart-name"> ${cart.prdName} </a>
+										<a href="<c:url value='/product/detail/${cart.prdNo}'/>" class="cart-name"> ${cart.prdName} </a>
 										<p class="cart-volume">70ml</p>
 									</div>
 								</div>
@@ -83,14 +79,12 @@
 
 								<div class="cart-price">
 									<p class="item-price">
-										<fmt:formatNumber value="${cart.prdPrice * cart.cartQty}"
-											pattern="#,###"/>원
+										<fmt:formatNumber value="${cart.prdPrice * cart.cartQty}" pattern="#,###"/>원
 									</p>
 								</div>
 
 								<div class="cart-delete">
-									<button type="button" class="delete-btn"
-										data-cart-no="${cart.cartNo}">삭제</button>
+									<button type="button" class="delete-btn" data-cart-no="${cart.cartNo}">삭제</button>
 								</div>
 							</div>
 						</c:forEach>

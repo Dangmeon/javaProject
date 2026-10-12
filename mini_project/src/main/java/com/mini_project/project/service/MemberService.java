@@ -1,15 +1,19 @@
 package com.mini_project.project.service;
 
+import java.time.LocalDate;
 import java.util.List;
 
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.Authentication;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.mini_project.project.dto.MemberRequest;
-import com.mini_project.project.dto.MemberResponse;
 import com.mini_project.project.entity.Member;
 import com.mini_project.project.entity.Orders;
+import com.mini_project.project.jwt.JWTService;
 import com.mini_project.project.repository.CartRepository;
 import com.mini_project.project.repository.MemberRepository;
 import com.mini_project.project.repository.OrderItemRepository;
@@ -26,22 +30,30 @@ public class MemberService {
 	private final OrdersRepository ordersRepository;
 	private final OrderItemRepository orderItemRepository;
 	private final CartRepository cartRepository;
+	private final JWTService jwtService;
+	private final AuthenticationManager authenticationManager;
 	
-	public MemberResponse login(String memId, String memPwd) {
+//	public String login(String memId, String memPwd) {
+//		
+//		Member member = memberRepository.findById(memId).orElse(null);
+//		
+//		if(member == null) {
+//			return "noMember";
+//		}
+//		
+//		if(!passwordEncoder.matches(memPwd, member.getMemPwd())) {
+//			return "wrongPwd";
+//		}
+//		
+//		return "success";
+//	}
+	
+	public String getToken(String memId, String memPwd) {
 		
-		Member member = memberRepository.findById(memId).orElse(null);
+		UsernamePasswordAuthenticationToken creds = new UsernamePasswordAuthenticationToken(memId, memPwd);
+		Authentication auth = authenticationManager.authenticate(creds);
 		
-		if(member == null) {
-			return null;
-		}
-		
-		if(!passwordEncoder.matches(memPwd, member.getMemPwd())) {
-			return null;
-		}
-		
-		return MemberResponse.builder()
-				.memId(member.getMemId())
-				.build();
+		return jwtService.getToken(auth.getName());
 	}
 	
 	public boolean signUp(MemberRequest request){
@@ -62,6 +74,8 @@ public class MemberService {
 	            .memZipcode(request.getMemZipcode())
 	            .memAddress1(request.getMemAddress1())
 	            .memAddress2(request.getMemAddress2())
+	            .memJoinDate(LocalDate.now())
+	            .memRole("USER")
 	            .build();
 	    
 	    memberRepository.save(member);
@@ -82,18 +96,7 @@ public class MemberService {
 			return null;
 		}
 		
-		String[] hp = member.getMemHp().split("-");
-		
-		return MemberRequest.builder()
-				.memId(member.getMemId())
-				.memEmail(member.getMemEmail())
-				.memAddress1(member.getMemAddress1())
-				.memAddress2(member.getMemAddress2())
-				.memZipcode(member.getMemZipcode())
-				.hp1(hp[0])
-				.hp2(hp[1])
-				.hp3(hp[2])
-				.build();
+		return MemberRequest.fromEntity(member);
 	}
 
 
@@ -143,10 +146,6 @@ public class MemberService {
 		for(Orders order : orderList) {
 			
 			orderItemRepository.deleteByOrderNo(order.getOrderNo());
-		}
-		
-		for(Orders order : orderList) {
-			
 			ordersRepository.deleteById(order.getOrderNo());
 		}
 		

@@ -6,7 +6,7 @@
 <html>
 <head>
 <meta charset="UTF-8">
-<title>Insert title here</title>
+<title>상품 상세</title>
 <link rel="stylesheet" href="<c:url value='/css/common.css'/>">
 <link rel="stylesheet" href="<c:url value='/css/Header.css'/>">
 <link rel="stylesheet" href="<c:url value='/css/detail.css'/>">
@@ -43,8 +43,7 @@
 				</div>
 
 				<div class="detail-price">
-					<fmt:formatNumber value="${dto.prdPrice}" pattern="#,###" />
-					원
+					<fmt:formatNumber value="${dto.prdPrice}" pattern="#,###"/>원
 				</div>
 				<p class="delivery">배송비 무료</p>
 

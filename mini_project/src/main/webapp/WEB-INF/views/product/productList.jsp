@@ -6,7 +6,7 @@
 <html>
 <head>
 <meta charset="UTF-8">
-<title>Insert title here</title>
+<title>상품 전체</title>
 <link rel="stylesheet" href="<c:url value='/css/common.css'/>">
 <link rel="stylesheet" href="<c:url value='/css/Header.css'/>">
 <link rel="stylesheet" href="<c:url value='/css/list.css'/>">
@@ -19,19 +19,25 @@
 	<section class="all">
 		<div class="all-inner">
 
-			<div class="all-text">전체상품</div>
-
+			<c:choose>
+				<c:when test="${not empty keyword}">
+					<div class="all-text">"${keyword}" 검색 결과</div>
+				</c:when>
+				
+				<c:otherwise>
+					<div class="all-text">ALL PRODUCTS</div>
+				</c:otherwise>
+			</c:choose>
+			
 			<div class="all-card">
 
 				<c:forEach var="prd" items="${prdList}">
 					<div class="main-card">
 
-						<a href="<c:url value='/product/detail/${prd.prdNo}'/>"
-							class="card-item">
+						<a href="<c:url value='/product/detail/${prd.prdNo}'/>" class="card-item">
 
 							<div class="prd-box">
-								<img src="<c:url value='/prd_images/${prd.prdImg}'/>"
-									alt="${prd.prdName}" class="main-image">
+								<img src="<c:url value='/prd_images/${prd.prdImg}'/>" alt="${prd.prdName}" class="main-image">
 							</div>
 
 							<div class="product-info">

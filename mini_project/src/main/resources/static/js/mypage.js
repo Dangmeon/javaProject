@@ -26,8 +26,14 @@ $(document).ready(function(){
 			data: {
 				memPwd : memPwd
 			},
+			headers: {
+			    'Authorization': 'Bearer ' + localStorage.getItem('token')
+			},
 			success:function(result){
 				if(result){
+					
+					localStorage.removeItem('token');
+										
 					$('.delete-modal-message').text('회원탈퇴가 완료되었습니다.');
 					$('#deletePwd').hide();
 					$('.delete-cancel-btn').hide();

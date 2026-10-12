@@ -6,7 +6,7 @@
 <html>
 <head>
 <meta charset="UTF-8">
-<title>Insert title here</title>
+<title>로그인</title>
 <link rel="stylesheet" href="<c:url value='/css/common.css'/>">
 <link rel="stylesheet" href="<c:url value='/css/Header.css'/>">
 <link rel="stylesheet" href="<c:url value='/css/login.css'/>">
@@ -40,5 +40,12 @@
 		</form>
 	</section>
 
+	<div class="modal">
+		<div class="modal-content">
+			<p class="modal-message"></p>
+			<button type="button" class="modal-confirm-btn">확인</button>
+		</div>
+	</div>
+	
 </body>
 </html>

@@ -2,6 +2,7 @@ package com.mini_project.project.controller;
 
 import java.util.List;
 
+import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -12,10 +13,8 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 
 import com.mini_project.project.dto.CartDTO;
-import com.mini_project.project.dto.MemberRequest;
 import com.mini_project.project.service.CartService;
 
-import jakarta.servlet.http.HttpSession;
 import lombok.RequiredArgsConstructor;
 
 @Controller
@@ -27,25 +26,17 @@ public class CartController {
 	
 	@ResponseBody
 	@PostMapping("/cart")
-	public boolean insertCart(String prdNo, int cartQty, HttpSession session) {
+	public boolean insertCart(String prdNo, int cartQty, Authentication authentication) {
 		
-		String memId = (String) session.getAttribute("sid");
-		
-	    if(memId == null) {
-	        return false;
-	    }
+		String memId = authentication.getName();
 		
 		return cartService.insertCart(memId, prdNo, cartQty);
 	}
 	
 	@GetMapping("/cart/list")
-	public String getCartList(Model model, HttpSession session){
+	public String getCartList(Model model, Authentication authentication){
 		
-		String memId = (String) session.getAttribute("sid");
-		
-	    if(memId == null){
-	        return "redirect:/member/loginForm";
-	    }
+		String memId = authentication.getName();
 		
 		List<CartDTO> cartList = cartService.getCartList(memId);
 		
@@ -56,14 +47,20 @@ public class CartController {
 	
 	@ResponseBody
 	@DeleteMapping("/cart/delete")
-	public boolean cartDelete(@RequestParam("cartNo") List<String> cartList) {
-		return cartService.deleteCart(cartList);
+	public boolean cartDelete(@RequestParam("cartNo") List<String> cartNoList, Authentication authentication) {
+		
+		String memId = authentication.getName();
+        
+		return cartService.deleteCart(memId, cartNoList);
 	}
 	
 	@ResponseBody
 	@PostMapping("/cart/update")
-	public boolean cartUpdate(String cartNo, int cartQty) {
-		return cartService.updateCart(cartNo, cartQty);
+	public boolean cartUpdate(@RequestParam String cartNo, @RequestParam int cartQty, Authentication authentication) {
+		
+		String memId = authentication.getName();
+        
+		return cartService.updateCart(memId, cartNo, cartQty);
 	}
 	
 

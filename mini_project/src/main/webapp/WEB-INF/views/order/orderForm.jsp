@@ -37,26 +37,48 @@
 						<div class="order-section">
 							<h2>주문 상품</h2>
 							<div class="order-product-list">
-								<c:forEach var="cart" items="${orderList}">
-									<input type="hidden" name="cartNo" value="${cart.cartNo}">
-									<div class="order-product" data-price="${cart.prdPrice}" data-qty="${cart.cartQty}">
-										<div class="order-img">
-											<img src="<c:url value='/prd_images/${cart.prdImg}'/>"
-												alt="${cart.prdName}">
-										</div>
+							
+								<c:if test="${not empty orderList}">
+									<c:forEach var="cart" items="${orderList}">
+										<input type="hidden" name="cartNo" value="${cart.cartNo}">
+										<div class="order-product" data-price="${cart.prdPrice}" data-qty="${cart.cartQty}">
+											<div class="order-img">
+												<img src="<c:url value='/prd_images/${cart.prdImg}'/>" alt="${cart.prdName}">
+											</div>
 
+											<div class="order-product-info">
+												<p class="order-product-name">${cart.prdName}</p>
+												<p class="order-volume">70ml</p>
+												<p class="order-qty">수량 ${cart.cartQty}개</p>
+											</div>
+
+											<div class="order-product-price">
+												<fmt:formatNumber value="${cart.prdPrice * cart.cartQty}" pattern="#,###"/>원
+											</div>
+										</div>
+									</c:forEach>
+								</c:if>
+								
+								<c:if test="${not empty prd}">
+									<input type="hidden" name="directPrdNo" value="${prd.prdNo}">
+									<input type="hidden" name="directQty" value="${qty}">
+									<div class="order-product" data-price="${prd.prdPrice}" data-qty="${qty}">
+										<div class="order-img">
+											<img src="<c:url value='/prd_images/${prd.prdImg}'/>" alt="${prd.prdName}">
+										</div>
+										
 										<div class="order-product-info">
-											<p class="order-product-name">${cart.prdName}</p>
+											<p class="order-product-name">${prd.prdName}</p>
 											<p class="order-volume">70ml</p>
-											<p class="order-qty">수량 ${cart.cartQty}개</p>
+											<p class="order-qty">수량 ${qty}개</p>
 										</div>
 
 										<div class="order-product-price">
-											<fmt:formatNumber value="${cart.prdPrice * cart.cartQty}"
-												pattern="#,###"/>원
+											<fmt:formatNumber value="${prd.prdPrice * qty}" pattern="#,###"/>원
 										</div>
 									</div>
-								</c:forEach>
+								</c:if>
+								
 							</div>
 						</div>
 
@@ -64,20 +86,19 @@
 							<h2>주문자 정보</h2>
 							<div class="form-table">
 								<div class="form-row">
-									<label>이름</label> <input type="text" name="orderReceiver"
-										value="${member.memName}">
+									<label>이름</label> 
+									<input type="text" name="orderReceiver" value="${member.memName}">
 								</div>
 
 								<div class="form-row">
-									<label>전화번호</label> <input type="text" name="orderPh"
-										value="${member.hp1}-${member.hp2}-${member.hp3}">
+									<label>전화번호</label> 
+									<input type="text" name="orderPh" value="${member.hp1}-${member.hp2}-${member.hp3}">
 								</div>
 
 								<div class="form-row">
 									<label>우편번호</label>
 									<div class="zip-group">
-										<input type="text" name="orderZipCode"
-											value="${member.memZipcode}" readonly>
+										<input type="text" name="orderZipCode" value="${member.memZipcode}" readonly>
 										<button type="button" class="zip-btn">주소찾기</button>
 									</div>
 								</div>
@@ -85,10 +106,8 @@
 								<div class="form-row">
 									<label>주소</label>
 									<div class="address-group">
-										<input type="text" name="orderAddress1"
-											value="${member.memAddress1}" readonly> <input
-											type="text" name="orderAddress2"
-											value="${member.memAddress2}">
+										<input type="text" name="orderAddress1" value="${member.memAddress1}" readonly> 
+										<input type="text" name="orderAddress2" value="${member.memAddress2}">
 									</div>
 								</div>
 							</div>
@@ -97,11 +116,13 @@
 						<div class="order-section">
 							<h2>결제 수단</h2>
 							<div class="payment-list">
-								<label class="payment-item"> <input type="radio"
-									name="orderPay" value="CARD" checked> <span>신용 /
-										체크카드</span>
-								</label> <label class="payment-item"> <input type="radio"
-									name="orderPay" value="BANK"> <span>무통장 입금</span>
+								<label class="payment-item"> 
+									<input type="radio" name="orderPay" value="CARD" checked> 
+									<span>신용 / 체크카드</span>
+								</label> 
+								<label class="payment-item"> 
+									<input type="radio" name="orderPay" value="BANK"> 
+									<span>무통장 입금</span>
 								</label>
 							</div>
 						</div>

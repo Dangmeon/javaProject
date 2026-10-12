@@ -1,29 +1,11 @@
 $(document).ready(function() {
 
-    const tipId = $('#id')
-        .closest('.form-input-block')
-        .find('.input-tip');
-
-    const tipPwd = $('#pwd')
-        .closest('.form-input-block')
-        .find('.input-tip');
-
-    const tipPwdCheck = $('#pwdCheck')
-        .closest('.form-input-block')
-        .find('.input-tip');
-
-    const tipEmail = $('#email')
-        .closest('.form-input-block')
-        .find('.input-tip');
-
-    const tipHp = $('#hp1')
-        .closest('.form-input-block')
-        .find('.input-tip');
-
-    const tipAddress = $('#memZipcode')
-        .closest('.form-input-block')
-        .find('.input-tip');
-
+    const tipId = $('#id').closest('.form-input-block').find('.input-tip');
+    const tipPwd = $('#pwd').closest('.form-input-block').find('.input-tip');
+    const tipPwdCheck = $('#pwdCheck').closest('.form-input-block').find('.input-tip');
+    const tipEmail = $('#email').closest('.form-input-block').find('.input-tip');
+    const tipHp = $('#hp1').closest('.form-input-block').find('.input-tip');
+    const tipAddress = $('#memZipcode').closest('.form-input-block').find('.input-tip');
 
     $('#pwd').on('input', function() {
 
@@ -270,21 +252,29 @@ $(document).ready(function() {
 
             success: function(result) {
 
-                if (result) {
+				if (result) {
 
-                    alert('회원가입이 완료되었습니다.');
+				    $('.modal-message')
+				        .text('회원가입이 완료되었습니다.');
 
-                    location.href = '/member/loginForm';
+				    $('.modal')
+				        .css('display', 'flex');
 
-                } else {
+				    $('.modal-confirm-btn')
+				        .off('click')
+				        .on('click', function() {
+				            location.href = '/member/loginForm';
+				        });
 
-                    window.idChecked = false;
+				} else {
 
-                    tipId.text('이미 사용 중인 아이디입니다.')
-                        .css('color', 'red');
+				    window.idChecked = false;
 
-                    $('#id').focus();
-                }
+				    tipId.text('이미 사용 중인 아이디입니다.')
+				        .css('color', 'red');
+
+				    $('#id').focus();
+				}
 
             },
 

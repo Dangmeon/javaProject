@@ -1,9 +1,10 @@
 package com.mini_project.project.entity;
 
-import java.util.Date;
+import java.time.LocalDate;
 
 import org.springframework.format.annotation.DateTimeFormat;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import lombok.AllArgsConstructor;
@@ -32,5 +33,8 @@ public class Member {
 	private String memAddress2;
 	
 	@DateTimeFormat(pattern = "yyyy-MM-dd")
-	private Date memJoinDate;
+	private LocalDate memJoinDate;
+	
+	@Column(name = "mem_role")
+	private String memRole;
 }

@@ -6,7 +6,6 @@
 <section class="category">
     <div class="category-inner">
 
-        <!-- 왼쪽 큰 이미지 -->
         <div class="category-main">
             <img
                 src="<c:url value='/image/woman.jpg'/>"
@@ -15,9 +14,7 @@
             >
         </div>
 
-        <!-- 오른쪽 -->
         <div class="category-right">
-
             <div class="category-text">
                 <p class="category-title">
                     지금 필요한 분위기로 향을 골라보세요.
@@ -29,16 +26,13 @@
                 </p>
             </div>
 
-            <!-- 2 x 2 -->
             <div class="category-card">
-
                 <a href="/product/mood?type=REST" class="category-item">
                     <img
                         src="<c:url value='/prd_images/rest.jpg'/>"
                         alt="REST"
                         class="category-image"
                     >
-
                     <div class="category-overlay">
                         <p class="mood-name">REST</p>
                         <p class="mood-ds">
@@ -53,7 +47,6 @@
                         alt="FOCUS"
                         class="category-image"
                     >
-
                     <div class="category-overlay">
                         <p class="mood-name">FOCUS</p>
                         <p class="mood-ds">
@@ -91,10 +84,7 @@
                         </p>
                     </div>
                 </a>
-
             </div>
-
         </div>
-
     </div>
 </section>

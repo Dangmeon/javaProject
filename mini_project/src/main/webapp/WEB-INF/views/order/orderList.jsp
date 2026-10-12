@@ -8,7 +8,6 @@
 <!DOCTYPE html>
 <html>
 <head>
-
 <meta charset="UTF-8">
 <title>주문내역</title>
 
@@ -18,7 +17,6 @@
 <link rel="stylesheet" href="<c:url value='/css/Footer.css'/>">
 
 </head>
-
 <body>
 
 	<jsp:include page="/WEB-INF/views/layouts/header.jsp" />
@@ -33,7 +31,7 @@
 			<c:if test="${empty orderList}">
 				<div class="empty-order">
 					<p>주문 내역이 없습니다.</p>
-					<a href="<c:url value='/product/list'/>"> 쇼핑하러 가기 </a>
+					<a href="<c:url value='/product/list'/>">쇼핑하러 가기</a>
 				</div>
 			</c:if>
 
@@ -49,7 +47,10 @@
 				<div class="order-list-body">
 					<c:forEach var="order" items="${orderList}">
 						<div class="order-row">
-							<div class="order-no">${order.orderNo}</div>
+							<div class="order-no-area">
+								<a href="<c:url value='/order/detail/${order.orderNo}'/>" class="order-detail-btn">상세</a> 
+								<span class="order-no">${order.orderNo} </span>
+							</div>
 							<div>${order.orderDate}</div>
 							<div>${order.orderReceiver}</div>
 							<div>${order.orderPay}</div>
@@ -59,6 +60,10 @@
 
 				</div>
 			</c:if>
+			
+			<div class="order-info-buttons">
+				<a href="<c:url value='/member/myPage'/>">마이페이지</a> 
+			</div>
 		</div>
 	</section>
 

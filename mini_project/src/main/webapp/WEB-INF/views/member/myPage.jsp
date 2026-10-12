@@ -6,7 +6,7 @@
 <html>
 <head>
 <meta charset="UTF-8">
-<title>Insert title here</title>
+<title>마이페이지</title>
 
 <link rel="stylesheet" href="<c:url value='/css/common.css'/>">
 <link rel="stylesheet" href="<c:url value='/css/Header.css'/>">
@@ -28,10 +28,11 @@
 					<p>MEMBER</p>
 				</div>
 				<h3>MY SHOP</h3>
-				<a href="<c:url value='/order/list'/>"> 주문내역 </a> <a
-					href="<c:url value='/product/cart/list'/>"> 장바구니 </a>
+				<a href="<c:url value='/order/list'/>"> 주문내역 </a> 
+				<a href="<c:url value='/product/cart/list'/>"> 장바구니 </a>
 				<div class="menu-line"></div>
-				<a href="<c:url value='/member/updateForm'/>"> 회원정보 수정 </a>
+				<a href="<c:url value='/member/info'/>">회원정보 조회</a> 
+				<a href="<c:url value='/member/updateForm'/>">회원정보 수정</a>
 				<button type="button" class="delete-member-btn">회원탈퇴</button>
 			</aside>
 
@@ -70,7 +71,7 @@
 						<a href="<c:url value='/order/list'/>"> 더보기 &gt; </a>
 					</div>
 
-					<!-- 최근 주문상품 출력 -->
+					<!-- 최근 주문상품 출력 - 어케하는겨 -->
 
 				</div>
 			</div>

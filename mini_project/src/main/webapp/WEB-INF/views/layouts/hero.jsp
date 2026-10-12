@@ -36,9 +36,9 @@
                     Scentory는 향을 제품이 아닌 무드로 제안합니다.
                 </p>
 
-                <button class="hero-button">
+                <a class="hero-button" href="/product/list">
                     향 둘러보기
-                </button>
+                </a>
 
             </div>
         </div>

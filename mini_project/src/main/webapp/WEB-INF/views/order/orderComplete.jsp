@@ -29,7 +29,7 @@
 			</p>
 
 			<div class="order-number">
-				<span>주문번호</span> <strong> ${orderNo} </strong>
+				<span>주문번호</span> <strong>${orderNo}</strong>
 			</div>
 
 			<div class="complete-guide">
@@ -37,11 +37,9 @@
 			</div>
 
 			<div class="complete-buttons">
-				<a href="<c:url value='/product/list'/>" class="shopping-btn">
-					쇼핑 계속하기 </a> <a href="<c:url value='/order/list'/>"
-					class="order-list-btn"> 주문내역 보기 </a>
+				<a href="<c:url value='/product/list'/>" class="shopping-btn">쇼핑 계속하기</a> 
+				<a href="<c:url value='/order/list'/>" class="order-list-btn">주문내역 보기</a>
 			</div>
-
 		</div>
 	</section>
 

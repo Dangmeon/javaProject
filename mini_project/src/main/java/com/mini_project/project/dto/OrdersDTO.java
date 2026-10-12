@@ -2,6 +2,8 @@ package com.mini_project.project.dto;
 
 import java.time.LocalDateTime;
 
+import com.mini_project.project.entity.Orders;
+
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -26,4 +28,16 @@ public class OrdersDTO {
 
     private String orderPay;
     private String orderStatus;
+    
+    public static OrdersDTO fromEntity(Orders order) {
+
+        return OrdersDTO.builder()
+                .orderNo(order.getOrderNo())
+                .orderDate(order.getOrderDate())
+                .memId(order.getMemId())
+                .orderReceiver(order.getOrderReceiver())
+                .orderPay(order.getOrderPay())
+                .orderStatus(order.getOrderStatus())
+                .build();
+    }
 }
