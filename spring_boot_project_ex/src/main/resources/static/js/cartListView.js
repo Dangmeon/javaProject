@@ -9,7 +9,7 @@ $(document).ready(function() {
 	let sum = 0;
 	
 	$.each($('.cartQty'), function(i){
-		$(this).on('keyup', function(index){
+		$(this).on('keyup', function(){
 			let qty = $(this).val(); // 현재 수량 가져오기
 			// 구매 예정 금액과 총 구매 예정 금액 변경하는 스크립트 코드 작성
 			

@@ -1,0 +1,89 @@
+.member-info {
+	width: 100%;
+	min-height: 700px;
+	padding: 70px 0 100px;
+	background-color: white;
+	box-sizing: border-box;
+}
+
+.member-info-inner {
+	width: 650px;
+	margin: 0 auto;
+}
+
+.member-info-title {
+	margin-bottom: 35px;
+	text-align: center;
+}
+
+.member-info-title h1 {
+	margin: 0;
+	font-size: 28px;
+	color: #352a23;
+}
+
+.member-info-title p {
+	margin-top: 10px;
+	font-size: 13px;
+	color: #8c837c;
+}
+
+.member-info-box {
+	background-color: white;
+	border-top: 2px solid #352a23;
+	padding: 15px 35px;
+	box-sizing: border-box;
+}
+
+.info-row {
+	display: grid;
+	grid-template-columns: 130px 1fr;
+	align-items: center;
+	min-height: 65px;
+	border-bottom: 1px solid #eee7e1;
+}
+
+.info-row:last-child {
+	border-bottom: none;
+}
+
+.info-label {
+	font-size: 13px;
+	font-weight: 500;
+	color: #514740;
+}
+
+.info-value {
+	font-size: 14px;
+	color: #352a23;
+}
+
+.member-info-buttons {
+	display: flex;
+	justify-content: center;
+	gap: 10px;
+	margin-top: 30px;
+}
+
+.member-info-buttons a {
+	width: 130px;
+	height: 44px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border: 1px solid #352a23;
+	background-color: white;
+	color: #352a23;
+	text-decoration: none;
+	font-size: 13px;
+	box-sizing: border-box;
+}
+
+.member-info-buttons .update-btn {
+	background-color: #352a23;
+	color: white;
+}
+
+.member-info-buttons .update-btn:hover {
+	background-color: #6b4f3a;
+}
